@@ -1,7 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+*.egg
+
+# Virtualenv
+.env/
+.venv/
+venv/
+ENV/
+
+# Node / frontend
+node_modules/
+.yarn/
+.pnp.*
+dist/
+
+# Build / bench artifacts
+assets/
+*.log
+
+# OS / editor
 .DS_Store
-*.pyc
-*.egg-info
+Thumbs.db
+.vscode/
+.idea/
 *.swp
+*.swo
+
+# Ruff/pytest caches
+.ruff_cache/
+.pytest_cache/
+
+# Misc
 tags
-node_modules
-__pycache__

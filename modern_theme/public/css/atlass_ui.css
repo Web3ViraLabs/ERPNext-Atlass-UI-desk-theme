@@ -1,0 +1,252 @@
+/* =========================================
+   Atlass UI (ERPNext Desk Theme)
+   File: modern_theme/public/css/atlass_ui.css
+   ========================================= */
+
+/* Theme tokens: scoped to theme only (no global leakage) */
+body.atlass-ui{
+  --mt-primary:#3b5bdb;
+  --mt-primary-2:#5c7cfa;
+
+  --mt-bg:#f5f7fb;
+  --mt-surface:#ffffff;
+  --mt-border:rgba(15,23,42,.08);
+
+  --mt-text:#0f172a;
+  --mt-muted:#64748b;
+
+  --mt-radius:14px;
+  --mt-radius-sm:10px;
+
+  --mt-shadow:0 10px 30px rgba(15,23,42,.06);
+  --mt-shadow-sm:0 6px 18px rgba(15,23,42,.06);
+}
+
+/* Atlass UI: layout + background */
+body.atlass-ui,
+body.atlass-ui .layout-main,
+body.atlass-ui .layout-main-section,
+body.atlass-ui .layout-main-section-wrapper{
+  background: transparent !important;
+  color: var(--mt-text) !important;
+}
+
+body.atlass-ui .layout-main{
+  background: transparent !important;
+}
+
+/* Remove “big wrapper box” feeling */
+body.atlass-ui .page-container,
+body.atlass-ui .page-body,
+body.atlass-ui .layout-main-section{
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* Center content like SaaS dashboards (safer selector) */
+body.atlass-ui .layout-main-section .page-container{
+  max-width: 1280px !important;
+  margin: 0 auto !important;
+}
+
+/* Dashboard spacing */
+body.atlass-ui .page-body{
+  padding: 22px 26px !important;
+}
+
+/* =========================================
+   Topbar
+   ========================================= */
+body.atlass-ui .navbar{
+  background: rgba(255,255,255,0.85) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--mt-border) !important;
+  color: var(--mt-text) !important;
+}
+
+/* Search styling */
+body.atlass-ui .navbar .form-control,
+body.atlass-ui .navbar input{
+  border-radius: 999px !important;
+  border: 1px solid var(--mt-border) !important;
+  background: rgba(15,23,42,.03) !important;
+  color: var(--mt-text) !important;
+}
+
+body.atlass-ui .navbar .form-control::placeholder,
+body.atlass-ui .navbar input::placeholder{
+  color: var(--mt-muted) !important;
+}
+
+/* Page head should be clean */
+body.atlass-ui .page-head,
+body.atlass-ui .page-head .page-head-content{
+  background: transparent !important;
+  border: none !important;
+}
+
+/* =========================================
+   Sidebar
+   ========================================= */
+body.atlass-ui .desk-sidebar{
+  background: transparent !important;
+  border-right: 1px solid var(--mt-border) !important;
+}
+
+/* Sidebar inner panel */
+body.atlass-ui .desk-sidebar .standard-sidebar{
+  margin: 14px 10px !important;
+  padding: 10px !important;
+  background: rgba(255,255,255,0.65) !important;
+  border: 1px solid var(--mt-border) !important;
+  border-radius: 16px !important;
+}
+
+/* Items */
+body.atlass-ui .desk-sidebar .sidebar-item > a,
+body.atlass-ui .desk-sidebar .sidebar-item > .item-anchor{
+  color: var(--mt-text) !important;
+  border-radius: 12px !important;
+  margin: 6px 6px !important;
+  padding: 10px 12px !important;
+  transition: all .15s ease-in-out;
+}
+
+/* Hover */
+body.atlass-ui .desk-sidebar .sidebar-item > a:hover,
+body.atlass-ui .desk-sidebar .sidebar-item > .item-anchor:hover{
+  background: rgba(59, 91, 219, .10) !important;
+}
+
+/* Selected (force override) */
+body.atlass-ui .desk-sidebar .standard-sidebar .sidebar-item.selected > a,
+body.atlass-ui .desk-sidebar .standard-sidebar .sidebar-item.selected > .item-anchor{
+  background: #e8edff !important;
+  color: var(--mt-primary) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+/* Icon colors */
+body.atlass-ui .desk-sidebar .sidebar-item svg,
+body.atlass-ui .desk-sidebar .sidebar-item .icon{
+  color: var(--mt-muted) !important;
+  opacity: 0.95 !important;
+}
+
+body.atlass-ui .desk-sidebar .standard-sidebar .sidebar-item.selected svg,
+body.atlass-ui .desk-sidebar .standard-sidebar .sidebar-item.selected .icon{
+  color: var(--mt-primary) !important;
+}
+
+/* =========================================
+   Cards / Panels
+   ========================================= */
+body.atlass-ui .widget,
+body.atlass-ui .form-section,
+body.atlass-ui .section-body,
+body.atlass-ui .modal-content,
+body.atlass-ui .report-wrapper,
+body.atlass-ui .dashboard .chart-container,
+body.atlass-ui .list-row-container{
+  background: var(--mt-surface) !important;
+  border: 1px solid var(--mt-border) !important;
+  border-radius: var(--mt-radius) !important;
+  box-shadow: var(--mt-shadow-sm);
+}
+
+/* Make list container feel like a single rounded card */
+body.atlass-ui .list-row-container{
+  overflow: hidden;
+}
+
+/* =========================================
+   List views
+   ========================================= */
+body.atlass-ui .list-row{
+  padding: 14px 16px !important;
+  border-bottom: 1px solid rgba(15,23,42,.06) !important;
+  transition: all .15s ease-in-out;
+}
+
+body.atlass-ui .list-row:nth-child(even){
+  background: rgba(15,23,42,.015);
+}
+
+body.atlass-ui .list-row:hover{
+  background: #fff !important;
+  transform: translateY(-1px);
+  box-shadow: var(--mt-shadow-sm);
+}
+
+/* Text polish */
+body.atlass-ui .text-muted{
+  color: var(--mt-muted) !important;
+}
+
+/* =========================================
+   EXTRA: Make theme immediately noticeable
+   ========================================= */
+
+/* Loud page background */
+body.atlass-ui{
+  background: radial-gradient(1200px 600px at 10% 0%, rgba(92, 124, 250, 0.25), transparent 60%),
+    radial-gradient(900px 500px at 90% 20%, rgba(59, 91, 219, 0.18), transparent 55%),
+    linear-gradient(180deg, #f7f9ff 0%, #eef2ff 45%, #f7f9ff 100%) !important;
+}
+
+/* Give the main section a subtle glass panel */
+body.atlass-ui .layout-main-section{
+  backdrop-filter: blur(6px);
+}
+
+/* Neon-ish sidebar accent */
+body.atlass-ui .desk-sidebar{
+  background: linear-gradient(180deg, rgba(59, 91, 219, 0.08), rgba(59, 91, 219, 0.02)) !important;
+}
+
+/* Stronger selected item */
+body.atlass-ui .desk-sidebar .standard-sidebar .sidebar-item.selected > a,
+body.atlass-ui .desk-sidebar .standard-sidebar .sidebar-item.selected > .item-anchor{
+  background: linear-gradient(90deg, rgba(59, 91, 219, 0.22), rgba(92, 124, 250, 0.10)) !important;
+  border: 1px solid rgba(59, 91, 219, 0.35) !important;
+}
+
+/* Make cards pop */
+body.atlass-ui .widget,
+body.atlass-ui .form-section,
+body.atlass-ui .section-body,
+body.atlass-ui .modal-content,
+body.atlass-ui .report-wrapper,
+body.atlass-ui .dashboard .chart-container,
+body.atlass-ui .list-row-container{
+  box-shadow: 0 18px 45px rgba(59, 91, 219, 0.10) !important;
+  border: 1px solid rgba(59, 91, 219, 0.18) !important;
+}
+
+/* Obvious focus ring */
+body.atlass-ui :focus-visible{
+  outline: 3px solid rgba(92, 124, 250, 0.45) !important;
+  outline-offset: 2px;
+}
+
+/* Buttons: stronger accent */
+body.atlass-ui .btn-primary,
+body.atlass-ui .btn.btn-primary{
+  background: linear-gradient(90deg, #3b5bdb, #5c7cfa) !important;
+  border: none !important;
+  box-shadow: 0 12px 28px rgba(59, 91, 219, 0.22) !important;
+}
+
+body.atlass-ui .btn-primary:hover,
+body.atlass-ui .btn.btn-primary:hover{
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+/* Make page title stand out */
+body.atlass-ui .page-title,
+body.atlass-ui .page-title .title-text{
+  text-shadow: 0 10px 30px rgba(59, 91, 219, 0.18);
+}
